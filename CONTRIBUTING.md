@@ -20,6 +20,7 @@ npx playwright install chromium
 npm test
 npm run test:partida
 npm run test:movil
+npm run test:mando
 ```
 
 The full playthrough takes a few minutes because it renders in software.

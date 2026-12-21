@@ -28,7 +28,7 @@ Eres Vera. Recorres las bóvedas que hay bajo un faro con un farol en la mano y 
 
 No hay nada que instalar ni que descargar. Todas las texturas, los modelos y los sonidos se generan con código al cargar la página: el repositorio no contiene imágenes, modelos 3D ni audio del juego.
 
-> Se juega en ordenador con teclado y ratón, o en móvil y tablet con controles táctiles.
+> Se juega en ordenador con teclado y ratón, en móvil y tablet con controles táctiles, o con mando.
 
 ## Funcionalidades
 
@@ -40,6 +40,7 @@ No hay nada que instalar ni que descargar. Todas las texturas, los modelos y los
 - **Mantén <kbd>Espacio</kbd>** para ver todo lo que se puede usar.
 - **Tutorial sobre la marcha**: cada indicación aparece cuando hace falta y se va cuando la has hecho.
 - **Controles táctiles** en móvil y tablet: un joystick flotante para caminar, deslizar para mirar y tocar las cosas para usarlas.
+- **Mando** en ordenador y Android, con los nombres de los botones de Xbox, PlayStation o Nintendo.
 - **Guardado automático** en el navegador.
 
 <table>
@@ -86,6 +87,21 @@ No hay nada que instalar ni que descargar. Todas las texturas, los modelos y los
 
 Es mejor jugar en horizontal. En Android el juego se pone a pantalla completa al girar el móvil; en iPhone, añádelo a la pantalla de inicio para jugar sin las barras del navegador.
 
+### Con mando
+
+| Botón | Acción |
+| --- | --- |
+| Stick izquierdo | Caminar; a fondo, más rápido |
+| Stick derecho | Mirar |
+| A / ✕ | Usar |
+| B / ○ | Volver o cerrar |
+| Y / △ | Mantener para ver todo lo que se puede usar |
+| X / □ | Inventario |
+| LB RB / L1 R1 | Luz del farol y pestañas |
+| Vista / Create | Pistas |
+| Menú / Options | Pausa |
+| Cruceta | Elegir pieza y girar ruedas y platos en los puzles |
+
 ## Cómo funciona
 
 **Todo es procedural.** La piedra, la madera, los azulejos y el latón se dibujan píxel a píxel al cargar, a partir de capas de ruido y con su propio relieve. Los muebles y las máquinas se construyen con primitivas, extrusiones y piezas torneadas. La música y los efectos se sintetizan con la Web Audio API, reverberación incluida.
@@ -130,6 +146,7 @@ npx playwright install chromium
 npm test
 npm run test:partida
 npm run test:movil
+npm run test:mando
 ```
 
 ## Estructura del proyecto
@@ -140,6 +157,7 @@ albor-scape-room/
 │   ├── index.html     # Interfaz, menús y estilos
 │   ├── main.js        # Motor, controles, puzles, pistas y guardado
 │   ├── touch.js       # Controles táctiles
+│   ├── pad.js         # Mando
 │   ├── level.js       # Constructor de salas, colisiones y luces
 │   ├── rooms.js       # Las seis salas y sus mecanismos
 │   ├── ending.js      # Escena final

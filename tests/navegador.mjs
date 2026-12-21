@@ -8,7 +8,7 @@ const CSP = /Content-Security-Policy "([^"]+)"/.exec(fs.readFileSync(path.resolv
 const HILO = `
 window.G = {
   get S() { return S; }, R, P, VW, cur, cam, tick, hots, scene,
-  joy, eye, get overlay() { return !!overlay(); },
+  joy, eye, pad, poll: dt => poll(dt), get overlay() { return !!overlay(); },
   get view() { return view; }, get busy() { return busy; }, get zone() { return zone; }, cast,
   V, render() { comp.render(0.016); },
   at(x, z, yaw, pitch = 0) { P.x = x; P.z = z; P.y = floorY(x, z); P.yaw = yaw; P.pitch = pitch; P.vx = P.vz = 0; zone = zoneOf(x, z); view = null; tick(0.05); lampTick(1, true); lampTick(1, true); for (let i = 0; i < 14; i++) tick(0.05); },

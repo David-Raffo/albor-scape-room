@@ -10,6 +10,7 @@ import { R, FL, GEO, gx, gz, buildAll } from './rooms.js';
 import { buildEnd } from './ending.js';
 import * as A from './audio.js';
 import { TOUCH, TIPS, joy, eye, setupTouch, wide } from './touch.js';
+import { pad, padTip, setupPad } from './pad.js';
 import { NOTES, END, MES, PROLOGO, LUGAR } from './text.js';
 
 const $ = s => document.querySelector(s), KEY = 'albor-v1';
@@ -93,13 +94,13 @@ let sayT; function say(t, ms) { const e = $('#say'); e.textContent = t; e.classL
 let drag = TOUCH, everLock = false, expect = false, unlockAt = 0;
 const overlay = () => document.querySelector('.veil.on');
 const locked = () => document.pointerLockElement === $('#gl');
-function lock() { if (drag || !playing || view || overlay() || ending) return; $('#cta').hidden = true; try { const p = $('#gl').requestPointerLock(); p?.catch?.(lockFail); } catch { lockFail(); } }
-function lockFail() { if (locked()) return; if (!everLock && performance.now() - unlockAt > 2500) { drag = true; $('#cta').hidden = true; say('Tu navegador no deja usar el ratón para mirar. Mantén pulsado el botón y arrastra.', 7000); hud(); } else if (playing && !view && !overlay() && !ending) $('#cta').hidden = false; }
+function lock() { if (drag || pad.on || !playing || view || overlay() || ending) return; $('#cta').hidden = true; try { const p = $('#gl').requestPointerLock(); p?.catch?.(lockFail); } catch { lockFail(); } }
+function lockFail() { if (locked() || pad.on) return; if (!everLock && performance.now() - unlockAt > 2500) { drag = true; $('#cta').hidden = true; say('Tu navegador no deja usar el ratón para mirar. Mantén pulsado el botón y arrastra.', 7000); hud(); } else if (playing && !view && !overlay() && !ending) $('#cta').hidden = false; }
 function free() { if (locked()) { expect = true; document.exitPointerLock(); } }
 document.addEventListener('pointerlockerror', lockFail);
 document.addEventListener('pointerlockchange', () => { if (locked()) { everLock = true; $('#cta').hidden = true; hud(); return; } unlockAt = performance.now(); for (const k in keys) keys[k] = false; if (!expect && playing && !view && !overlay() && !ending) panel('set'); expect = false; hud(); });
 
-function hud() { $('#back').hidden = !view; const w = playing && !view && !ending; $('#ret').hidden = !w || drag; if (!w) { $('#rl').classList.remove('on'); } $('#fl').hidden = !S.lantern; $('#leg').hidden = !playing; document.body.style.cursor = ''; tip(null); }
+function hud() { $('#back').hidden = !view; const w = playing && !view && !ending; $('#ret').hidden = !w || drag && !pad.on; if (!w) { $('#rl').classList.remove('on'); } $('#fl').hidden = !S.lantern; $('#leg').hidden = !playing; document.body.style.cursor = ''; tip(null); }
 const FN = ['ámbar', 'verde', 'azul', 'de amanecer'], FC = ['#ffb04a', '#5dffa0', '#6aa6ff', '#ffb49a'];
 function drawFl() { const e = $('#fl'); e.innerHTML = ''; if (!S.lantern) return; const L = S.dawn ? [3] : [0, ...(S.gG ? [1] : []), ...(S.gB ? [2] : [])]; for (const i of L) { const b = document.createElement('button'); b.style.setProperty('--c', FC[i]); b.className = S.fl === i ? 'on' : ''; b.setAttribute('aria-label', 'Llama ' + FN[i]); b.innerHTML = '<svg viewBox="0 0 24 30"><path d="M13 1c2 8 9 11 9 19a10 10 0 0 1-20 0c0-4 3-5 4-9 2 1 3 2 3 5 3-4 4-8 4-15z"/></svg>' + (L.length > 1 ? `<small>${i + 1}</small>` : ''); b.onclick = () => flame(i); e.append(b); } if (S.gW && !S.dawn) { } }
 function flame(i, q) { if (i && !q) learn('flame'); if (!S.lantern || S.fl === i || i === 1 && !S.gG || i === 2 && !S.gB || S.dawn && i !== 3) return; S.fl = i; if (!q) A.sfx('flame'); drawFl(); save(); }
@@ -149,7 +150,7 @@ const tu = { yaw: 0, d: 0, sp: 0, z: 0, cur: null, gap: 1.2 };
 function learn(id) { if (S.tut.includes(id)) return; S.tut.push(id); save(); if (tu.cur === id) { tu.gap = 0.7; tu.cur = null; $('#tut').classList.remove('on'); } }
 function tutor(dt) {
   if (overlay() || busy || ending) { if (tu.cur) { $('#tut').classList.remove('on'); tu.cur = null; tu.gap = 0.25; } return; } if (view && VW[view]) tu.z += dt; if (keys.Space || eye.t > 0) tu.sp += dt; tu.gap -= dt; const q = TUT.find(t => !S.tut.includes(t.id) && t.on()); const e = $('#tut');
-  if (!q) { if (tu.cur) { e.classList.remove('on'); tu.cur = null; } return; } if (q.p() >= 1) { learn(q.id); return; } if (tu.cur !== q.id) { if (tu.cur) { e.classList.remove('on'); tu.cur = null; tu.gap = 0.3; } if (tu.gap > 0) return; tu.cur = q.id; e.innerHTML = (TOUCH ? TIPS[q.id] : q.h) + '<i class="b"></i>'; e.classList.add('on'); } e.querySelector('.b').style.width = Math.min(100, q.p() * 100) + '%';
+  if (!q) { if (tu.cur) { e.classList.remove('on'); tu.cur = null; } return; } if (q.p() >= 1) { learn(q.id); return; } if (tu.cur !== q.id) { if (tu.cur) { e.classList.remove('on'); tu.cur = null; tu.gap = 0.3; } if (tu.gap > 0) return; tu.cur = q.id; e.innerHTML = (pad.on ? padTip(q.id) : TOUCH ? TIPS[q.id] : q.h) + '<i class="b"></i>'; e.classList.add('on'); } e.querySelector('.b').style.width = Math.min(100, q.p() * 100) + '%';
 }
 
 const mkE = []; const mp = V(), mq = V();
@@ -158,7 +159,7 @@ function marks() {
   const all = (!!keys.Space || eye.t > 0) && !overlay(), show = playing && !busy && !ending && !overlay() && (all || prefs.marks && !view); let n = 0;
   if (show) for (const h of hots) {
     if (h.nm || (view ? h.v !== view : h.v || h.z !== zone) || h.when && !h.when()) continue; h.o.getWorldPosition(mp); mq.copy(mp); const d = mq.distanceTo(cam.position); if (!view) { if (d > (all ? 14 : Math.min(3.1, (h.r || 2.7) + 0.4))) continue; if (!all && hov && hov.h === h) continue; if (SEG.some(g => cross(cam.position.x, cam.position.z, mp.x, mp.z, g))) continue; } mq.project(cam); if (mq.z > 1 || Math.abs(mq.x) > 1 || Math.abs(mq.y) > 1) continue; if (n >= 16) break;
-    let e = mkE[n]; if (!e) { e = document.createElement('div'); e.append(document.createElement('span')); $('#mk').append(e); mkE.push(e); } const t = nameOf(h); if (e.n !== t) { e.n = t; e.firstChild.textContent = t; } if (e.a !== all) { e.a = all; e.className = all || TOUCH ? 'all' : ''; } e.style.transform = `translate(${((mq.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - mq.y) / 2 * innerHeight).toFixed(1)}px)`; e.style.opacity = all ? 1 : clamp((3.3 - d) / 0.8) * 0.85; n++;
+    let e = mkE[n]; if (!e) { e = document.createElement('div'); e.append(document.createElement('span')); $('#mk').append(e); mkE.push(e); } const t = nameOf(h); if (e.n !== t) { e.n = t; e.firstChild.textContent = t; } if (e.a !== all) { e.a = all; e.className = all || TOUCH && !pad.on ? 'all' : ''; } e.style.transform = `translate(${((mq.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - mq.y) / 2 * innerHeight).toFixed(1)}px)`; e.style.opacity = all ? 1 : clamp((3.3 - d) / 0.8) * 0.85; n++;
   }
   for (let i = n; i < mkE.length; i++) if (mkE[i].style.opacity !== '0') mkE[i].style.opacity = 0;
 }
@@ -277,11 +278,14 @@ function tick(dt) {
   for (const a of R.anim) a(t, dt); if (playing) { lugar(dt); eye.t = Math.max(0, eye.t - dt); marks(); tutor(dt); }
   if (!S.hid && playing) { const near2 = S.fl === 2 && Math.abs(P.x + 11.5) < 2 && P.z < -2.4 && zone === 'C'; hidT = clamp(hidT + (near2 ? dt / 2.2 : -dt)); R.dis.value = hidT; if (near2 && hidT > 0.02 && hidT < 0.04) A.sfx('stone'); if (hidT >= 1) { S.hid = true; R.hid.visible = false; R.colH.on = false; save(); A.sfx('solve'); say('El muro ha desaparecido delante de mis ojos. Detrás hay un pasillo.'); } }
   if (playing && (zone === 'C' || zone === 'W' || zone === 'B') && (dripT -= dt) < 0) { dripT = 1.5 + Math.random() * 5; A.sfx('drip'); }
-  if (playing && !view && !drag && ++tk % 2 === 0) { const c = !overlay() && !busy ? cast(0, 0) : null; hov = c; $('#ret').classList.toggle('on', !!c); const r = $('#rl'); if (c) r.textContent = nameOf(c.h); r.classList.toggle('on', !!c); }
+  if (playing && !view && (!drag || pad.on) && ++tk % 2 === 0) { const c = !overlay() && !busy ? pad.on ? aim() : cast(0, 0) : null; hov = c; $('#ret').classList.toggle('on', !!c); const r = $('#rl'); if (c) r.textContent = nameOf(c.h); r.classList.toggle('on', !!c); }
 }
+let poll = null;
+const turnBy = (h, s, w) => { const c = h.o.getWorldPosition(V()); if (w) c.y += s * 0.03; else c.x += s * 0.1; h.act({ point: c }); };
+function aim() { let c = cast(0, 0); for (const r of [0.05, 0.1]) for (let k = 0; k < 8 && !c; k++) c = cast(Math.cos(k * Math.PI / 4) * r / cam.aspect, Math.sin(k * Math.PI / 4) * r); return c; }
 let last = 0, acc = [], cool = 0;
 function frame(now) {
-  requestAnimationFrame(frame); const raw = (now - last) / 1000 || 0.016, dt = Math.min(0.05, raw); last = now; if (overlay() && playing && !ending) { if (frame.n = (frame.n || 0) + 1, frame.n % 3) return; } tick(dt); comp.render(dt);
+  requestAnimationFrame(frame); const raw = (now - last) / 1000 || 0.016, dt = Math.min(0.05, raw); last = now; poll?.(dt); if (overlay() && playing && !ending) { if (frame.n = (frame.n || 0) + 1, frame.n % 3) return; } tick(dt); comp.render(dt);
   if (playing && raw < 1.5 && document.visibilityState === 'visible' && !overlay()) { cool -= raw; if (cool < 0) { acc.push(raw); if (acc.length >= 70 || acc.length >= 8 && acc.reduce((a, b) => a + b, 0) > 2.5) { const m = acc.sort((a, b) => a - b)[acc.length >> 1]; acc = []; if (m > (TOUCH ? 0.027 : 0.0195)) { if (scale > 0.62) scale = Math.max(0.6, scale * 0.84); else if (prefs.q > 0) { prefs.q--; scale = 0.85; } else if (scale > 0.45) scale *= 0.85; else return; setupPost(); cool = 1.2; } } } }
 }
 
@@ -308,12 +312,23 @@ function ui() {
   const nf = () => { $('#bFull').textContent = 'Aquí no se puede: usa F11'; }; document.addEventListener('fullscreenchange', () => { const f = !!document.fullscreenElement; $('#bFull').textContent = f ? 'Desactivar' : 'Activar'; if (f) navigator.keyboard?.lock?.(['Escape'])?.catch?.(() => { }); }); $('#bFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()?.catch(nf); } catch { nf(); } };
   const q = () => { prefs.q = (prefs.q + 2) % 3; scale = 1; cool = 1; savePrefs(); setupPost(); }; $('#qual').onclick = $('#qual2').onclick = q;
   let sure = false; $('#reset').onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Pulsa otra vez para borrar la partida'; return; } reset(); }; if (saved && !saved.end && saved.t > 5) { $('#cont').hidden = false; const s = $('#start'); s.className = 'alt'; s.textContent = 'Empezar de cero'; } $('#cont').onclick = () => { if (TOUCH) wide(); begin(true); }; $('#start').onclick = () => { if (TOUCH) wide(); prologue(); };
+  poll = setupPad({
+    playing: () => playing, ending: () => ending, busy: () => busy, view: () => view, tab: () => tabNow, sfx: A.sfx, panel, close, leave, turn: turnBy,
+    mode(v) { if (v) { free(); $('#cta').hidden = true; } else { hov = null; $('#ret').classList.remove('on'); $('#rl').classList.remove('on'); } if (tu.cur) { $('#tut').classList.remove('on'); tu.cur = null; tu.gap = 0.2; } for (const e of mkE) e.a = null; hud(); if (v && playing) A.initAudio(); },
+    found() { if (playing && !ending) say('Mando conectado.', 2400); else $('#menu .how').textContent = 'Mando conectado. Pulsa cualquier botón.'; },
+    gone() { if (playing && !ending && !overlay()) panel('set'); },
+    look(x, y, dt) { const s = 2.7 * prefs.sens * (hov ? 0.6 : 1) * dt; P.yaw -= x * s; P.pitch = clamp(P.pitch - y * s * 0.75, -1.45, 1.45); tu.yaw += Math.abs(x * s); },
+    aim() { const c = aim(); if (c) c.h.act(c.i); return !!c; },
+    flame(d) { if (S.dawn || !S.lantern) return; const L = [0, ...(S.gG ? [1] : []), ...(S.gB ? [2] : [])]; if (L.length > 1) flame(L[(L.indexOf(S.fl) + d + L.length) % L.length]); },
+    items() { const o = []; cam.updateMatrixWorld(); for (const h of hots) { if (h.v !== view || h.when && !h.when()) continue; h.o.getWorldPosition(mq).project(cam); o.push({ h, name: nameOf(h), x: (mq.x + 1) / 2 * innerWidth, y: (1 - mq.y) / 2 * innerHeight }); } return o; },
+    use(h) { h.act({ point: h.o.getWorldPosition(V()) }); }
+  });
   if (TOUCH) {
     const at = (x, y, far) => cast(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, far), reach = (x, y) => { let c = at(x, y); for (const q of [16, 32]) for (let k = 0; k < 8 && !c; k++) c = at(x + Math.cos(k * Math.PI / 4) * q, y + Math.sin(k * Math.PI / 4) * q); return c; };
     setupTouch({
       busy: () => busy, live: () => playing && !ending && !overlay(), near: () => !!view, sfx: A.sfx, panel, pick: reach,
       look(dx, dy) { if (view || busy && !playing) return; const s = 0.0052 * prefs.sens * (cam.fov / 66); P.yaw -= dx * s; P.pitch = clamp(P.pitch - dy * s, -1.45, 1.45); tu.yaw += Math.abs(dx * s) * 1.6; },
-      turn(h, s, w) { const c = h.o.getWorldPosition(V()); if (w) c.y += s * 0.03; else c.x += s * 0.1; h.act({ point: c }); },
+      turn: turnBy,
       tap(x, y) { if (busy) return; const c = reach(x, y); if (c) { navigator.vibrate?.(8); c.h.act(c.i); return; } if (view) return; const q = at(x, y, true); if (q && !q.h.nm && !SEG.some(g => cross(cam.position.x, cam.position.z, q.i.point.x, q.i.point.z, g))) say('Desde aquí no llego.', 2400); },
       hidden(h) { if (!playing) return; if (h) { save(); A.setSound(0); } else { A.initAudio(); A.setSound(prefs.mute ? 0 : prefs.vol); } },
       lost() { save(); const l = $('#load'); l.classList.remove('out'); $('#lt').textContent = 'El móvil ha cerrado los gráficos para ahorrar memoria. Toca para seguir donde estabas.'; l.onclick = () => location.reload(); }
