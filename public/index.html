@@ -13,8 +13,14 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://albor.raffo.dev/">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Albor">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
 :root{--ink:#0a1517;--cream:#ece2c8;--soft:#b9b6a2;--brass:#d3a558;--red:#c2452a;--teal:#173f42}
@@ -136,6 +142,45 @@ input[type=range]{width:100%;accent-color:#d3a558;height:28px;cursor:pointer}
 #flash{position:fixed;inset:0;background:#dcdcff;opacity:0;pointer-events:none;z-index:4}
 @media(max-width:700px){#tinv.on{grid-template-columns:1fr;overflow:auto}#leg button{font-size:0;gap:0;padding:0 8px}#say{bottom:96px;font-size:17px}#menu{background:rgba(5,9,16,.6)}}
 @media(prefers-reduced-motion:reduce){.it,.main,.pill{transition:none}}
+#joy,#giro{display:none}
+.touch{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.touch button,.touch .veil{touch-action:manipulation}
+.touch .tab,.touch #ilist,.touch #idet,.touch .sheet,.touch #fin{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.touch kbd,.touch #leg,.touch #ret,.touch #rl,.touch #tip,.touch #cta{display:none!important}
+#tb{position:absolute;top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));display:flex;gap:9px}
+#tb button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(8,18,21,.62);border:1px solid rgba(211,165,88,.42)}
+#tb button:active,#fl button:active{background:rgba(23,63,66,.95)}
+.touch #back{top:calc(12px + env(safe-area-inset-top));left:calc(14px + env(safe-area-inset-left));height:48px}
+.touch #fl{left:auto;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+.touch #fl small{display:none}
+.touch #fl button{width:56px;height:56px}
+.touch #say{bottom:calc(14px + env(safe-area-inset-bottom));font-size:17px;max-width:min(46vw,560px);padding:8px 16px}
+.touch #tut{top:calc(12px + env(safe-area-inset-top));font-size:17px;padding:9px 16px;gap:12px;max-width:calc(100vw - 500px);min-width:290px;line-height:1.25}
+#tut .r{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round}
+#tut svg.i{width:28px;height:28px;stroke-width:1.7}
+#tut .jy{width:36px;height:36px;border-radius:50%;border:2px solid var(--cream);flex:none;position:relative}
+#tut .jy::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--red);left:18px;top:2px}
+.touch #joy{display:block;position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .15s;z-index:3}
+.touch #joy.on{opacity:1}
+#joy::before{content:"";position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;background:rgba(8,18,21,.32);border:2px solid rgba(236,226,200,.45);box-sizing:border-box}
+#joy.run::before{border-color:var(--brass)}
+#joy b{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:rgba(236,226,200,.62);box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.ctl svg.i{width:26px;height:26px}
+.touch #fin{place-content:safe center center;padding:20px max(24px,env(safe-area-inset-left))}
+.touch .veil{padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+@media(max-height:520px){
+.touch #menu h1{font-size:clamp(48px,17vh,84px)}.touch #menu p{margin-bottom:16px;font-size:16px;line-height:1.35}.touch .opts{gap:6px}.touch .main{padding:10px 24px;font-size:18px}.touch #menu .how{margin-top:12px!important;font-size:15px!important}
+.touch #panel .card{height:calc(100dvh - 20px)}.touch #tabs button{padding:10px 6px 8px;font-size:17px}.touch .tab{padding:14px 20px}.touch .foot{padding:7px 20px}.touch .foot .main{padding:9px 22px}
+.touch #tinv.on{grid-template-columns:236px minmax(0,1fr);padding:0}.touch #ilist{padding:12px}.touch #idet{padding:14px}.touch #idet .im{width:120px;height:120px;float:left;margin:0 18px 10px 0}.touch #idet .pap{padding:18px 22px;font-size:22px}
+.touch #note .sheet{max-height:calc(100dvh - 92px);padding:20px 28px;font-size:22px;width:min(720px,94vw)}.touch #note .row{margin-top:12px}
+.touch #fin h2{font-size:44px}.touch #fin p{font-size:17px;margin-bottom:.7em}}
+@media(orientation:portrait){
+.touch:not(.vertical) #giro{display:grid;position:fixed;inset:0;z-index:60;background:#0a1517;place-content:center;justify-items:center;gap:18px;padding:30px;text-align:center;font-size:20px}
+.touch #tut{top:calc(74px + env(safe-area-inset-top));max-width:92vw}.touch #say{bottom:calc(88px + env(safe-area-inset-bottom));max-width:88vw}
+.touch #tabs button{padding:13px 4px;font-size:16px}.touch #tinv.on{padding:0;grid-template-rows:auto auto}.touch #ilist{border-right:0;overflow:visible}.touch #idet{overflow:visible}.touch #igrid{grid-template-columns:repeat(6,1fr)}
+.touch .set label,.touch .set .ln{grid-template-columns:1fr 150px}.touch .ctl div{grid-template-columns:110px 1fr}.touch .ctl{grid-template-columns:1fr}}
+#giro p{max-width:17em;margin:0}
+#giro svg{width:92px;height:92px;fill:none;stroke:var(--brass);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
@@ -150,7 +195,7 @@ input[type=range]{width:100%;accent-color:#d3a558;height:28px;cursor:pointer}
     <button class="main" id="start">Bajar al faro</button>
     <button class="alt" id="qual">Gráficos: altos</button>
   </div>
-  <p style="margin:26px 0 0;font-size:16px;color:var(--soft)">Se juega con teclado y ratón. Los controles se explican al empezar.</p>
+  <p class="how" style="margin:26px 0 0;font-size:16px;color:var(--soft)">Se juega con teclado y ratón. Los controles se explican al empezar.</p>
 </section>
 <div id="hud">
   <button id="back" hidden><svg class="i" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>Volver <kbd>Q</kbd></button>
@@ -161,10 +206,13 @@ input[type=range]{width:100%;accent-color:#d3a558;height:28px;cursor:pointer}
     <button data-open="hint"><kbd>H</kbd>Pistas</button>
     <button data-open="set"><kbd>Esc</kbd>Pausa</button>
   </div>
+  <div id="tb" hidden></div>
   <div id="ret"></div><div id="rl"></div>
   <div id="say" role="status"></div>
   <div id="fl"></div>
 </div>
+<div id="joy"><b></b></div>
+<div id="giro"><svg viewBox="0 0 80 80"><rect x="27" y="10" width="26" height="46" rx="5"/><path d="M14 46a28 28 0 0 0 28 24M42 64v6h-6M66 34A28 28 0 0 0 38 10"/></svg><p>Gira el móvil. En horizontal se ve y se juega mucho mejor.</p><button class="pill">Seguir en vertical</button></div>
 <div id="tip"></div>
 <div id="cta" hidden><b>Pulsa para seguir</b></div>
 <div class="veil" id="note"><div><div class="sheet"></div><div class="row"><button class="pill" data-close>Guardar en el inventario</button></div></div></div>
@@ -172,7 +220,7 @@ input[type=range]{width:100%;accent-color:#d3a558;height:28px;cursor:pointer}
   <div id="tabs"><button data-tab="set">Pausa</button><button data-tab="inv">Inventario <kbd>F</kbd></button><button data-tab="hint">Pistas <kbd>H</kbd></button><button data-tab="ctl">Controles</button></div>
   <div class="tab" id="tset"><p id="obj"></p><div class="set">
     <label><span>Volumen</span><input type="range" id="vol" min="0" max="100" step="5"></label>
-    <label><span>Velocidad del ratón</span><input type="range" id="sens" min="30" max="250" step="5"></label>
+    <label><span id="vsens">Velocidad del ratón</span><input type="range" id="sens" min="30" max="250" step="5"></label>
     <div class="ln"><span>Señalar lo que se puede usar</span><button class="pill" id="marks"></button></div>
     <div class="ln"><span>Calidad de imagen</span><button class="pill" id="qual2"></button></div>
     <div class="ln"><span>Pantalla completa</span><button class="pill" id="bFull">Activar</button></div>

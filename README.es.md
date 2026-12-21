@@ -28,7 +28,7 @@ Recorres las bóvedas que hay bajo un faro con un farol en la mano y resuelves p
 
 No hay nada que instalar ni que descargar. Todas las texturas, los modelos y los sonidos se generan con código al cargar la página: el repositorio no contiene imágenes, modelos 3D ni audio del juego.
 
-> Hace falta teclado y ratón.
+> Se juega en ordenador con teclado y ratón, o en móvil y tablet con controles táctiles.
 
 ## Funcionalidades
 
@@ -39,6 +39,7 @@ No hay nada que instalar ni que descargar. Todas las texturas, los modelos y los
 - **Pistas en tres pasos**, de un empujón a la solución, y solo si las pides.
 - **Mantén <kbd>Espacio</kbd>** para ver todo lo que se puede usar.
 - **Tutorial sobre la marcha**: cada indicación aparece cuando hace falta y se va cuando la has hecho.
+- **Controles táctiles** en móvil y tablet: un joystick flotante para caminar, deslizar para mirar y tocar las cosas para usarlas.
 - **Guardado automático** en el navegador.
 
 <table>
@@ -69,6 +70,21 @@ No hay nada que instalar ni que descargar. Todas las texturas, los modelos y los
 | <kbd>F</kbd> | Inventario |
 | <kbd>H</kbd> | Pistas |
 | <kbd>Esc</kbd> | Pausa y ajustes |
+
+### En móvil o tablet
+
+<img src="docs/capturas/movil.jpg" alt="Controles táctiles en un móvil" width="100%">
+
+| Gesto | Acción |
+|---|---|
+| Pulgar izquierdo | Caminar. Cuanto más lejos lo arrastres, más rápido |
+| Pulgar derecho | Mirar alrededor |
+| Un toque | Usar lo que tocas, si estás cerca |
+| Deslizar sobre una rueda o un plato | Girarlo |
+| Botones de arriba | Señalar objetos, inventario, pistas y pausa |
+| Llamas | Cambiar la luz del farol |
+
+Es mejor jugar en horizontal. En Android el juego se pone solo a pantalla completa; en iPhone, añádelo a la pantalla de inicio para jugar sin las barras del navegador.
 
 ## Cómo funciona
 
@@ -113,6 +129,7 @@ npm install
 npx playwright install chromium
 npm test
 npm run test:partida
+npm run test:movil
 ```
 
 ## Estructura del proyecto
@@ -122,6 +139,7 @@ albor-scape-room/
 ├── public/
 │   ├── index.html     # Interfaz, menús y estilos
 │   ├── main.js        # Motor, controles, puzles, pistas y guardado
+│   ├── touch.js       # Controles táctiles
 │   ├── level.js       # Constructor de salas, colisiones y luces
 │   ├── rooms.js       # Las seis salas y sus mecanismos
 │   ├── ending.js      # Escena final

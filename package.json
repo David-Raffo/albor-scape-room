@@ -1,6 +1,6 @@
 {
   "name": "albor",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Escape room en 3D y primera persona para el navegador",
@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "docker compose up --build",
     "test": "node tests/puzles.mjs",
-    "test:partida": "node tests/partida.mjs"
+    "test:partida": "node tests/partida.mjs",
+    "test:movil": "MOVIL=1 node tests/partida.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1"
