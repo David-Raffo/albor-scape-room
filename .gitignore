@@ -1,0 +1,7 @@
+.env
+node_modules/
+tests/capturas/
+.DS_Store
+.idea/
+.vscode/
+*.log

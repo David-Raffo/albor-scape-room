@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  puzles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: for f in public/*.js; do node --check "$f"; done
+      - run: node tests/puzles.mjs
+
+  partida:
+    runs-on: ubuntu-latest
+    needs: puzles
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:partida
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: puzles
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t albor:ci .
+      - run: |
+          docker run -d --name albor --read-only --tmpfs /tmp --cap-drop ALL -p 8080:8080 albor:ci
+          for i in $(seq 1 20); do curl -fs -o /dev/null http://localhost:8080/ && break; sleep 1; done
+          curl -fsI http://localhost:8080/main.js
+          curl -fsI http://localhost:8080/vendor/three/three.module.min.js
