@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Albor</title>
-<meta name="description" content="Escape room en 3D y primera persona para el navegador. La lámpara del faro se apaga y hay catorce barcos fuera: baja a buscar el amanecer que dejó guardado tu abuela.">
+<meta name="description" content="Escape room en 3D y primera persona para el navegador. La luz del faro se apaga y hay catorce barcos en el mar: baja a buscar el amanecer que guardó tu abuela.">
 <meta name="theme-color" content="#070c10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Albor">
-<meta property="og:description" content="Escape room en 3D para el navegador: un faro que se apaga y un amanecer guardado bajo tierra.">
+<meta property="og:description" content="Escape room en 3D para el navegador: un faro que se apaga y un amanecer guardado debajo.">
 <meta property="og:url" content="https://albor.raffo.dev/">
 <meta property="og:image" content="https://albor.raffo.dev/portada.jpg">
 <meta property="og:locale" content="es_ES">
@@ -179,6 +179,18 @@ input[type=range]{width:100%;accent-color:#d3a558;height:28px;cursor:pointer}
 .touch #tut{top:calc(74px + env(safe-area-inset-top));max-width:92vw}.touch #say{bottom:calc(88px + env(safe-area-inset-bottom));max-width:88vw}
 .touch #tabs button{padding:13px 4px;font-size:16px}.touch #tinv.on{padding:0;grid-template-rows:auto auto}.touch #ilist{border-right:0;overflow:visible}.touch #idet{overflow:visible}.touch #igrid{grid-template-columns:repeat(6,1fr)}
 .touch .set label,.touch .set .ln{grid-template-columns:1fr 150px}.touch .ctl div{grid-template-columns:110px 1fr}.touch .ctl{grid-template-columns:1fr}}
+#pro{position:fixed;inset:0;z-index:40;background:#060b0f;display:grid;place-content:safe center center;padding:24px max(28px,env(safe-area-inset-left));opacity:0;pointer-events:none;transition:opacity .9s;overflow:auto}
+#pro.on{opacity:1;pointer-events:auto}
+#pro>div{max-width:680px}
+#pro p{margin:0 0 .85em;font-size:clamp(20px,1.9vw,25px);line-height:1.45;opacity:0;transition:opacity 1.3s;text-wrap:pretty}
+#protxt.on p{opacity:1}#protxt.ya p{transition:none!important}
+#pro .main{margin-top:12px}
+@media(max-height:520px){#pro p{font-size:18px;line-height:1.38;margin-bottom:.6em}#pro>div{max-width:760px}#pro .main{margin-top:4px}}
+#note>div{position:relative}
+#note .tx p{orphans:2;widows:2}#note .tx p:last-child{margin-bottom:0}
+#note .mas::after{content:"Sigue ↓";position:absolute;right:18px;bottom:88px;padding:4px 14px;border-radius:16px;background:var(--red);color:#fff6e4;font:17px Alegreya,serif;pointer-events:none}
+.touch #note .mas::after{right:12px;bottom:12px}
+@media(min-width:1000px) and (pointer:fine){#note .sheet{width:min(1040px,92vw);max-height:80vh;font-size:clamp(25px,2vw,30px);padding:34px 48px}#note .tx{columns:2;column-gap:54px}}
 .x{display:none!important}
 .touch .x{display:grid!important;place-items:center;flex:none!important;width:52px;height:52px;padding:0!important}
 .touch #tabs{padding-right:env(safe-area-inset-right);padding-left:env(safe-area-inset-left)}
@@ -201,7 +213,7 @@ input[type=range]{width:100%;accent-color:#d3a558;height:28px;cursor:pointer}
 .touch #note .x{position:absolute;right:10px;top:10px;border-radius:50%;background:var(--red)}
 @media(orientation:landscape){
 .touch .set{max-width:none;grid-template-columns:1fr 1fr;gap:0 34px}.touch .set label,.touch .set .ln{grid-template-columns:minmax(0,1fr) 170px;min-height:62px}
-.touch #note .sheet{columns:2;column-gap:36px;text-align:left}.touch #note p{break-inside:avoid}
+.touch #note .tx{columns:2;column-gap:36px}
 .touch .ctl{grid-template-columns:1fr 1fr}.touch .ctl div{grid-template-columns:124px 1fr;padding:7px 0}}
 @media(orientation:landscape) and (max-height:520px){.touch #tinv.on{grid-template-columns:230px minmax(0,1fr);padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}.touch #idet .pap{padding:16px 20px;font-size:18px}.touch #panel .card{height:100dvh}.touch #tabs button{font-size:18px;padding:0 6px}.touch #note .sheet{font-size:18px;padding:18px 72px 18px 26px;width:100%;max-height:calc(100dvh - 20px)}}
 @media(orientation:portrait){.touch #tabs button{font-size:16px;padding:0 3px}.touch #tabs .x{width:52px}.touch #note .sheet{padding:22px 24px;padding-top:26px}.touch #note h3{padding-right:56px}.touch .set label,.touch .set .ln{min-height:62px}.touch #idet{padding:0 18px 20px}}
@@ -215,7 +227,7 @@ input[type=range]{width:100%;accent-color:#d3a558;height:28px;cursor:pointer}
 <div id="flash"></div>
 <section id="menu">
   <h1>Albor</h1>
-  <p>La lámpara del faro se apaga y hay catorce barcos fuera. Tu abuela dejó un amanecer guardado para una noche como esta. Está abajo.</p>
+  <p>La luz del faro se apaga y hay catorce barcos en el mar. La abuela guardó un amanecer para una noche como esta, y tienes que bajar a buscarlo.</p>
   <div class="opts">
     <button class="main" id="cont" hidden>Continuar</button>
     <button class="main" id="start">Bajar al faro</button>
@@ -254,9 +266,10 @@ input[type=range]{width:100%;accent-color:#d3a558;height:28px;cursor:pointer}
   </div></div>
   <div class="tab" id="tinv"><div id="ilist"><h4>Objetos</h4><div id="igrid"></div><h4>Papeles</h4><div id="ipap"></div></div><div id="idet"></div></div>
   <div class="tab" id="thint"><div id="hl"></div></div>
-  <div class="tab" id="tctl"><div class="ctl"><div><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>Caminar</span></div><div><span>Ratón</span><span>Mirar alrededor</span></div><div><span>Clic o <kbd>E</kbd></span><span>Usar lo que tienes en el centro de la pantalla</span></div><div><span><kbd>Espacio</kbd></span><span>Mantén pulsado para ver todo lo que se puede usar</span></div><div><span><kbd>Mayús</kbd></span><span>Caminar más rápido</span></div><div><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>Cambiar la llama del farol. También con la rueda</span></div><div><span>Clic derecho o <kbd>Q</kbd></span><span>Alejarte de un mecanismo</span></div><div><span><kbd>F</kbd></span><span>Inventario: objetos y papeles</span></div><div><span><kbd>H</kbd></span><span>Pistas</span></div><div><span><kbd>Esc</kbd></span><span>Pausa y ajustes</span></div><div><span><kbd>M</kbd></span><span>Quitar o poner el sonido</span></div></div></div>
+  <div class="tab" id="tctl"><div class="ctl"><div><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>Caminar</span></div><div><span>Ratón</span><span>Mirar alrededor</span></div><div><span>Clic o <kbd>E</kbd></span><span>Usar lo que tienes en el centro de la pantalla</span></div><div><span><kbd>Espacio</kbd></span><span>Mantén pulsado para ver todo lo que se puede usar</span></div><div><span><kbd>Mayús</kbd></span><span>Caminar más rápido</span></div><div><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>Cambiar la luz del farol. También con la rueda del ratón</span></div><div><span>Clic derecho o <kbd>Q</kbd></span><span>Alejarte de lo que estás mirando</span></div><div><span><kbd>F</kbd></span><span>Inventario: objetos y papeles</span></div><div><span><kbd>H</kbd></span><span>Pistas</span></div><div><span><kbd>Esc</kbd></span><span>Pausa y ajustes</span></div><div><span><kbd>M</kbd></span><span>Quitar o poner el sonido</span></div></div></div>
   <div class="foot"><span id="saved">La partida se guarda sola.</span><button class="main" data-close>Seguir jugando</button></div>
 </div></div>
+<section id="pro"><div><div id="protxt"></div><button class="main" id="go">Empezar</button></div></section>
 <section id="fin"></section>
 <div id="load"><svg viewBox="0 0 54 80"><defs><clipPath id="cp"><path d="M29 3C33 20 50 32 50 53a23 23 0 0 1-46 0C4 42 13 40 15 28c5 3 7 7 7 12C30 30 32 18 29 3z"/></clipPath></defs><rect id="lv" x="0" y="80" width="54" height="80" fill="#e08a3a" clip-path="url(#cp)"/><path d="M29 3C33 20 50 32 50 53a23 23 0 0 1-46 0C4 42 13 40 15 28c5 3 7 7 7 12C30 30 32 18 29 3z" fill="none" stroke="#ece2c8" stroke-width="2"/></svg><b id="lt">Preparando el faro</b></div>
 <script>addEventListener('error',e=>{const l=document.querySelector('#load');if(!l.classList.contains('out'))document.querySelector('#lt').textContent=/WebGL/.test(e.message)?'Este navegador no tiene activados los gráficos 3D. Activa la aceleración por hardware o prueba con otro.':'No se ha podido cargar el juego. Recarga la página.'},true)</script>

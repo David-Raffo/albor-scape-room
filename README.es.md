@@ -5,7 +5,7 @@
 [English](README.md) · **Español**
 
 **Un escape room en 3D y primera persona que se juega en el navegador.**
-Un faro se apaga, hay catorce barcos en el mar y tu abuela dejó un amanecer guardado bajo tierra para una noche como esta.
+Un faro se apaga y hay catorce barcos en el mar. La abuela de Vera, la antigua farera, guardó un amanecer debajo de la torre para una noche como esta.
 
 ### [▶ Juega en albor.raffo.dev](https://albor.raffo.dev)
 
@@ -24,7 +24,7 @@ Un faro se apaga, hay catorce barcos en el mar y tu abuela dejó un amanecer gua
 
 ## Descripción general
 
-Recorres las bóvedas que hay bajo un faro con un farol en la mano y resuelves puzles de señalar y pulsar hasta llegar a la última cámara. Es un juego corto: seis salas, una historia contada en los papeles que encuentras y un final.
+Eres Vera. Recorres las bóvedas que hay bajo un faro con un farol en la mano y resuelves puzles de señalar y pulsar hasta llegar a la última cámara. Es un juego corto: seis salas, una historia contada en los papeles que encuentras y un final.
 
 No hay nada que instalar ni que descargar. Todas las texturas, los modelos y los sonidos se generan con código al cargar la página: el repositorio no contiene imágenes, modelos 3D ni audio del juego.
 

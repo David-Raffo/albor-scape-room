@@ -18,9 +18,9 @@ export const TIPS = {
   inv: ICON.bag + '<span>Toca la bolsa: ahí se guardan los papeles y los objetos</span>',
   spot: ICON.eye + '<span>Toca el ojo para ver todo lo que se puede usar</span>',
   zoom: TAP + '<span>Toca las piezas. Las ruedas y los platos giran deslizando el dedo</span>',
-  flame: TAP + '<span>Toca una llama, abajo a la derecha, para cambiarla</span>'
+  flame: TAP + '<span>Toca los colores de abajo a la derecha para cambiar la luz del farol</span>'
 };
-const CTL = [['Pulgar izquierdo', 'Caminar. Cuanto más lejos lo arrastres, más rápido'], ['Pulgar derecho', 'Mirar alrededor'], ['Un toque', 'Usar lo que tocas, si estás cerca'], [ICON.eye, 'Ver durante unos segundos todo lo que se puede usar'], [ICON.bag, 'Inventario: objetos y papeles'], [ICON.bulb, 'Pistas'], [ICON.pause, 'Pausa y ajustes'], ['Llamas', 'Tócalas para cambiar la luz del farol'], ['Deslizar', 'Girar ruedas y platos. También puedes tocarlos'], ['Volver', 'Alejarte de un mecanismo']];
+const CTL = [['Pulgar izquierdo', 'Caminar. Cuanto más lejos lo arrastres, más rápido'], ['Pulgar derecho', 'Mirar alrededor'], ['Un toque', 'Usar lo que tocas, si estás cerca'], [ICON.eye, 'Ver durante unos segundos todo lo que se puede usar'], [ICON.bag, 'Inventario: objetos y papeles'], [ICON.bulb, 'Pistas'], [ICON.pause, 'Pausa y ajustes'], ['Los colores de abajo', 'Cambiar la luz del farol'], ['Deslizar', 'Girar ruedas y platos. También puedes tocarlos'], ['Volver', 'Alejarte de lo que estás mirando']];
 
 const root = document.documentElement, full = () => document.fullscreenElement || document.webkitFullscreenElement;
 let off = false;
