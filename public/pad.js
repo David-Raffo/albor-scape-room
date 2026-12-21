@@ -28,12 +28,13 @@ export function setupPad(g) {
     const L = { '#leg [data-open=inv] kbd': 'x', '#leg [data-open=hint] kbd': 'se', '#leg [data-open=set] kbd': 'st', '#back kbd': 'b' };
     for (const q in L) { const e = keep($(q)); if (e) e.textContent = pad.on ? N()[L[q]] : orig.get(e); }
     const c = $('#tctl .ctl'); ctl ??= c.innerHTML; c.innerHTML = pad.on ? CTL().map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('') : ctl;
-    const h = $('#menu .how'); how ??= h.textContent; h.textContent = pad.on ? `Mando conectado. Pulsa ${N().a} para empezar.` : how;
+    const h = $('#menu .how'); how ??= h.textContent; h.textContent = pad.on ? `Mando conectado. Pulsa ${N().a} para empezar.${navigator.userActivation?.hasBeenActive === false ? (matchMedia('(pointer:coarse)').matches ? ' Toca antes la pantalla para que haya sonido.' : ' Haz antes un clic para que haya sonido.') : ''}` : how;
   };
   const focus = e => { foc?.classList.remove('foc'); foc = e; if (e) { e.classList.add('foc'); e.scrollIntoView?.({ block: 'nearest' }); lastRect = e.getBoundingClientRect(); } };
   const set = v => { if (pad.on === v) return; pad.on = v; document.body.classList.toggle('pad', v); if (!v) { focus(null); pad.sel = null; $('#sel').classList.remove('on'); if (mine) { joy.on = false; joy.x = joy.y = 0; mine = false; } } label(); g.mode(v); };
   addEventListener('mousemove', e => { if (Math.abs(e.movementX) + Math.abs(e.movementY) > 3) set(false); }, true);
   for (const t of ['keydown', 'mousedown', 'touchstart']) addEventListener(t, () => set(false), true);
+  for (const t of ['click', 'pointerup', 'keydown']) addEventListener(t, e => { if (!e.isTrusted) return; g.wake(); if (pad.on) label(); }, true);
   addEventListener('gamepadconnected', e => { pad.kind = kindOf(e.gamepad.id); g.found(); });
   addEventListener('gamepaddisconnected', () => { if (pad.on) { set(false); g.gone(); } });
 

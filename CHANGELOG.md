@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On-screen button names for Xbox, PlayStation and Nintendo controllers, swapped in when a button is pressed.
 - `npm run test:mando` plays the whole game with a simulated gamepad.
 
+### Fixed
+
+- On phones, touching the top right corner of the title screen no longer opens the pause menu.
+
 ## [1.3.0] - 2026-12-21
 
 ### Added

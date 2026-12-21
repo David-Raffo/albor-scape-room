@@ -314,7 +314,8 @@ function ui() {
   let sure = false; $('#reset').onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Pulsa otra vez para borrar la partida'; return; } reset(); }; if (saved && !saved.end && saved.t > 5) { $('#cont').hidden = false; const s = $('#start'); s.className = 'alt'; s.textContent = 'Empezar de cero'; } $('#cont').onclick = () => { if (TOUCH) wide(); begin(true); }; $('#start').onclick = () => { if (TOUCH) wide(); prologue(); };
   poll = setupPad({
     playing: () => playing, ending: () => ending, busy: () => busy, view: () => view, tab: () => tabNow, sfx: A.sfx, panel, close, leave, turn: turnBy,
-    mode(v) { if (v) { free(); $('#cta').hidden = true; } else { hov = null; $('#ret').classList.remove('on'); $('#rl').classList.remove('on'); } if (tu.cur) { $('#tut').classList.remove('on'); tu.cur = null; tu.gap = 0.2; } for (const e of mkE) e.a = null; hud(); if (v && playing) A.initAudio(); },
+    mode(v) { if (v) { free(); $('#cta').hidden = true; } else { hov = null; $('#ret').classList.remove('on'); $('#rl').classList.remove('on'); } if (tu.cur) { $('#tut').classList.remove('on'); tu.cur = null; tu.gap = 0.2; } for (const e of mkE) e.a = null; hud(); if (playing) A.initAudio(); },
+    wake() { if (playing || $('#pro').classList.contains('on')) A.initAudio(); },
     found() { if (playing && !ending) say('Mando conectado.', 2400); else $('#menu .how').textContent = 'Mando conectado. Pulsa cualquier botón.'; },
     gone() { if (playing && !ending && !overlay()) panel('set'); },
     look(x, y, dt) { const s = 2.7 * prefs.sens * (hov ? 0.6 : 1) * dt; P.yaw -= x * s; P.pitch = clamp(P.pitch - y * s * 0.75, -1.45, 1.45); tu.yaw += Math.abs(x * s); },
