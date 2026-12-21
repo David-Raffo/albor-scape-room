@@ -22,14 +22,24 @@ export const TIPS = {
 };
 const CTL = [['Pulgar izquierdo', 'Caminar. Cuanto más lejos lo arrastres, más rápido'], ['Pulgar derecho', 'Mirar alrededor'], ['Un toque', 'Usar lo que tocas, si estás cerca'], [ICON.eye, 'Ver durante unos segundos todo lo que se puede usar'], [ICON.bag, 'Inventario: objetos y papeles'], [ICON.bulb, 'Pistas'], [ICON.pause, 'Pausa y ajustes'], ['Llamas', 'Tócalas para cambiar la luz del farol'], ['Deslizar', 'Girar ruedas y platos. También puedes tocarlos'], ['Volver', 'Alejarte de un mecanismo']];
 
-export function wide() {
-  const e = document.documentElement;
-  try { const p = (e.requestFullscreen || e.webkitRequestFullscreen)?.call(e, { navigationUI: 'hide' }); Promise.resolve(p).then(() => screen.orientation?.lock?.('landscape')).catch(() => { }); } catch { }
+const root = document.documentElement, full = () => document.fullscreenElement || document.webkitFullscreenElement;
+let off = false;
+const lay = () => { try { screen.orientation?.lock?.('landscape')?.catch?.(() => { }); } catch { } };
+export function wide(lock = !document.body.classList.contains('vertical')) {
+  if (off) return; if (full()) { if (lock) lay(); return; }
+  try { const p = (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root, { navigationUI: 'hide' }); Promise.resolve(p).then(() => { if (lock) lay(); }).catch(() => { }); } catch { }
+}
+if (TOUCH) {
+  document.body.classList.add('touch');
+  const can = document.fullscreenEnabled && screen.orientation?.lock; $('#gira').hidden = !can; $('#gira').onclick = () => wide(true); $('#vert').onclick = () => document.body.classList.add('vertical');
+  const flat = () => (screen.orientation?.type || '').startsWith('landscape') || !screen.orientation && innerWidth > innerHeight;
+  screen.orientation?.addEventListener?.('change', () => { if (flat()) wide(false); });
+  addEventListener('touchend', e => { if (e.target.closest?.('#bFull,#giro')) return; if (flat()) wide(false); }, true);
+  document.addEventListener('click', e => { if (e.target.closest?.('#bFull')) off = !!full(); }, true);
 }
 
 export function setupTouch(g) {
   const cv = $('#gl'), ring = $('#joy'), knob = ring.firstElementChild, fingers = new Map(), R = 58;
-  document.body.classList.add('touch');
   $('#tb').hidden = false;
   $('#tb').innerHTML = `<button data-t="eye" aria-label="Ver lo que se puede usar">${ICON.eye}</button><button data-t="inv" aria-label="Inventario">${ICON.bag}</button><button data-t="hint" aria-label="Pistas">${ICON.bulb}</button><button data-t="set" aria-label="Pausa">${ICON.pause}</button>`;
   $('#tb').onclick = e => { const b = e.target.closest('button'); if (!b || g.busy()) return; if (b.dataset.t === 'eye') { eye.t = 4; g.sfx('glass'); } else g.panel(b.dataset.t); };
@@ -37,7 +47,6 @@ export function setupTouch(g) {
   $('#menu .how').textContent = 'Se juega con los dos pulgares. Los controles se explican al empezar.';
   $('#vsens').textContent = 'Velocidad al mirar';
   $('#marks').textContent = $('#marks').textContent.replace('Espacio', 'el ojo');
-  $('#giro button').onclick = () => document.body.classList.add('vertical');
 
   const rest = () => { joy.on = false; joy.x = joy.y = 0; ring.classList.remove('on'); };
   const free = () => { fingers.clear(); rest(); };

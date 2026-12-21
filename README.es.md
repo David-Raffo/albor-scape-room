@@ -84,7 +84,7 @@ No hay nada que instalar ni que descargar. Todas las texturas, los modelos y los
 | Botones de arriba | Señalar objetos, inventario, pistas y pausa |
 | Llamas | Cambiar la luz del farol |
 
-Es mejor jugar en horizontal. En Android el juego se pone solo a pantalla completa; en iPhone, añádelo a la pantalla de inicio para jugar sin las barras del navegador.
+Es mejor jugar en horizontal. En Android el juego se pone a pantalla completa al girar el móvil; en iPhone, añádelo a la pantalla de inicio para jugar sin las barras del navegador.
 
 ## Cómo funciona
 

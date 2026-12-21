@@ -84,7 +84,7 @@ There is nothing to install and nothing to download. Every texture, model and so
 | Top buttons | Reveal, inventory, hints and pause |
 | Flames | Change the lantern |
 
-Landscape works best. On Android the game goes full screen by itself; on iPhone, add it to the home screen to play without the browser bars.
+Landscape works best. On Android the game goes full screen as soon as you turn the phone; on iPhone, add it to the home screen to play without the browser bars.
 
 ## How it works
 

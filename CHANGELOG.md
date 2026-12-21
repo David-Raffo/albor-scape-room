@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-21
+
+### Changed
+
+- On Android the game enters full screen when the phone is turned or on the first touch, without waiting for the start button.
+- The rotate notice can switch to landscape by itself, even with auto-rotate off.
+
 ## [1.2.0] - 2026-12-21
 
 ### Added
@@ -40,5 +47,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Three-step hints and automatic saving.
 - Room culling, pooled lights and adaptive resolution.
 
+[1.2.1]: https://github.com/David-Raffo/albor-scape-room/releases/tag/v1.2.1
 [1.2.0]: https://github.com/David-Raffo/albor-scape-room/releases/tag/v1.2.0
 [1.1.0]: https://github.com/David-Raffo/albor-scape-room/releases/tag/v1.1.0
