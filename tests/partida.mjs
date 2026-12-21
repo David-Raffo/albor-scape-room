@@ -11,7 +11,7 @@ const walk=async(...pts)=>{for(const [x,z] of pts){await ev(()=>{const c=documen
 const use=async(expr,lbl,o=[0,0,0])=>{const n=await ev(([e,o])=>{const R=G.R,x=eval(e);G.scene.updateMatrixWorld(true);const t=x.localToWorld(G.V(...o)),c=G.cam.position,d=t.sub(c);G.P.yaw=Math.atan2(-d.x,-d.z);G.P.pitch=Math.atan2(d.y,Math.hypot(d.x,d.z));G.tick(.001);G.tick(.001);const h=G.cast(0,0);return h?(typeof h.h.name==='function'?h.h.name():h.h.name):null},[expr,o]);if(!n||!n.includes(lbl))throw Error(`apunto a ${expr}: esperaba ${lbl}, hay ${n}`);await pulsar(W/2,H/2);await sl(20)};
 const clk=async(expr,lbl,o=[0,0,0])=>{const[x,y]=await ev(([e,o])=>{const R=G.R,x=eval(e);G.scene.updateMatrixWorld(true);G.tick(.0001);const v=x.localToWorld(G.V(...o)).project(G.cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]},[expr,o]);if(x<0||x>W||y<0||y>H)throw Error('fuera '+expr+x+' '+y);if(!M)await p.mouse.move(x,y);const t=M?await ev(([x,y])=>{const c=G.cast(x/innerWidth*2-1,1-y/innerHeight*2);return c?(typeof c.h.name==='function'?c.h.name():c.h.name):''},[x,y]):await p.textContent('#tip');if(!t.includes(lbl))throw Error(`tip ${expr}: esperaba ${lbl}, hay ${t}`);await pulsar(x,y);await sl(10)};
 const exit=async()=>{await boton('#back');await settle()};
-const paper=async()=>{await boton('#note [data-close]');await run(6)};
+const paper=async()=>{await boton('#note [data-close]:visible');await run(6)};
 const wheels=async(arr,key,vals,n)=>{for(let i=0;i<vals.length;i++)for(let g=0;g<14;g++){const c=(await S())[key][i];if(c===vals[i])break;const N=n[i],up=((vals[i]-c+N)%N)<=N/2;await clk(`${arr}[${i}].userData.hit`,'Rueda',[0,up?.045:-.045,.04]);await settle();}};
 try{
  await boton('#start');await run(10);await snap('p1');

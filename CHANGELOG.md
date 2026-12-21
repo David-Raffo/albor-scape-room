@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - On Android the game enters full screen when the phone is turned or on the first touch, without waiting for the start button.
 - The rotate notice can switch to landscape by itself, even with auto-rotate off.
+- On phones, papers use a larger, clearer typeface over almost the whole screen, and the pause menu fills the screen with every setting in view.
 
 ## [1.2.0] - 2026-12-21
 
