@@ -12,8 +12,8 @@ jobs:
   puzles:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
       - run: for f in public/*.js; do node --check "$f"; done
@@ -24,8 +24,8 @@ jobs:
     needs: puzles
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: puzles
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: docker build -t albor:ci .
       - run: |
           docker run -d --name albor --read-only --tmpfs /tmp --cap-drop ALL -p 8080:8080 albor:ci

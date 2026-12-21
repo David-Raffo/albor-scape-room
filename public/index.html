@@ -37,7 +37,7 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 #load{position:fixed;inset:0;background:#070c10;display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .9s;z-index:50}
 #load.out{opacity:0;pointer-events:none}
 #load svg{width:54px;height:80px}
-#load b{font-weight:400;color:var(--soft)}
+#load b{max-width:26em;padding:0 20px;text-align:center;font-weight:400;color:var(--soft)}
 #hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .8s}
 #hud.on{opacity:1}
 #hud>*{pointer-events:auto}
@@ -185,6 +185,7 @@ input[type=range]{width:100%;accent-color:#d3a558;height:28px;cursor:pointer}
 </div></div>
 <section id="fin"></section>
 <div id="load"><svg viewBox="0 0 54 80"><defs><clipPath id="cp"><path d="M29 3C33 20 50 32 50 53a23 23 0 0 1-46 0C4 42 13 40 15 28c5 3 7 7 7 12C30 30 32 18 29 3z"/></clipPath></defs><rect id="lv" x="0" y="80" width="54" height="80" fill="#e08a3a" clip-path="url(#cp)"/><path d="M29 3C33 20 50 32 50 53a23 23 0 0 1-46 0C4 42 13 40 15 28c5 3 7 7 7 12C30 30 32 18 29 3z" fill="none" stroke="#ece2c8" stroke-width="2"/></svg><b id="lt">Preparando el faro</b></div>
+<script>addEventListener('error',e=>{const l=document.querySelector('#load');if(!l.classList.contains('out'))document.querySelector('#lt').textContent=/WebGL/.test(e.message)?'Este navegador no tiene activados los gráficos 3D. Activa la aceleración por hardware o prueba con otro.':'No se ha podido cargar el juego. Recarga la página.'},true)</script>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

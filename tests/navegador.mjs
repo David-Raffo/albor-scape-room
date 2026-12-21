@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const RAIZ = path.resolve(import.meta.dirname, '../public');
 const TIPOS = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
+const CSP = /Content-Security-Policy "([^"]+)"/.exec(fs.readFileSync(path.resolve(RAIZ, '../nginx.conf'), 'utf8'))[1];
 const HILO = `
 window.G = {
   get S() { return S; }, R, P, VW, cur, cam, tick, hots, scene,
@@ -14,8 +15,8 @@ window.G = {
 };
 window.requestAnimationFrame = () => 0;`;
 
-export async function abrir({ ancho = 960, alto = 540, calidad = 0, partida = null } = {}) {
-  const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+export async function abrir({ ancho = 960, alto = 540, calidad = 0, partida = null, gl = true } = {}) {
+  const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: gl ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] : ['--disable-gpu', '--disable-3d-apis', '--no-sandbox'] });
   const p = await b.newPage({ viewport: { width: ancho, height: alto } }), errs = [];
   p.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver|parallel_shader/.test(m.text())) errs.push(m.text().slice(0, 900)); });
   p.on('pageerror', e => errs.push(e.stack));
@@ -24,10 +25,10 @@ export async function abrir({ ancho = 960, alto = 540, calidad = 0, partida = nu
     if (u.hostname !== 'albor.test') { errs.push('petición externa: ' + u.href); return r.abort(); }
     if (!fs.existsSync(f)) { errs.push('falta ' + u.pathname); return r.fulfill({ status: 404, body: '' }); }
     let body = fs.readFileSync(f); if (u.pathname === '/main.js') body = body + HILO;
-    r.fulfill({ body, contentType: TIPOS[path.extname(f)] || 'application/octet-stream' });
+    r.fulfill({ body, contentType: TIPOS[path.extname(f)] || 'application/octet-stream', headers: { 'content-security-policy': CSP } });
   });
   await p.addInitScript(([q, s]) => { localStorage.setItem('albor-v1-p', JSON.stringify({ q, vol: 1 })); if (s) localStorage.setItem('albor-v1', JSON.stringify(s)); }, [calidad, partida]);
   await p.goto('https://albor.test/');
-  await p.waitForFunction(() => document.querySelector('#load').classList.contains('out') || /no ha podido/.test(document.querySelector('#lt').textContent), null, { timeout: 240000, polling: 200 });
+  await p.waitForFunction(() => document.querySelector('#load').classList.contains('out') || /no ha podido|No se ha podido|no tiene activados/.test(document.querySelector('#lt').textContent), null, { timeout: 240000, polling: 200 });
   return { b, p, errs };
 }
